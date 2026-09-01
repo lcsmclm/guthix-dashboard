@@ -1,13 +1,10 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 
-const southUrl = process.env.SOUTH_TTC_URL as string;
-
-const northUrl = process.env.NORTH_TTC_URL as string;
-
-const eastBusUrl = process.env.EAST_TTC_URL as string;
-
-const westBusUrl = process.env.WEST_TTC_URL as string;
+const southUrl = process.env.NEXT_PUBLIC_SOUTH_TTC_URL as string;
+const northUrl = process.env.NEXT_PUBLIC_NORTH_TTC_URL as string;
+const eastBusUrl = process.env.NEXT_PUBLIC_EAST_TTC_URL as string;
+const westBusUrl = process.env.NEXT_PUBLIC_WEST_TTC_URL as string;
 
 /* -------------------------------------------------------------------------- */
 /* Types                                                                      */
