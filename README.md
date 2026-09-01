@@ -7,9 +7,10 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 - Clock
 - Weather
-- Google Calendar
+- Google Calendar With API Integration
 - TTC Tracker
 - Lunar Cycle
+- Pi-Hole Monitoring With API Integration
 
 ## Commands
 
