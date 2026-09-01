@@ -1,0 +1,874 @@
+[
+  {
+    "quote": "The unexamined life is not worth living.",
+    "author": "Socrates"
+  },
+  {
+    "quote": "I know that I know nothing.",
+    "author": "Socrates"
+  },
+  {
+    "quote": "Wonder is the beginning of wisdom.",
+    "author": "Socrates"
+  },
+  {
+    "quote": "The only true wisdom is in knowing you know nothing.",
+    "author": "Socrates"
+  },
+  {
+    "quote": "Courage is knowing what not to fear.",
+    "author": "Plato"
+  },
+  {
+    "quote": "Wise men speak because they have something to say; fools because they have to say something.",
+    "author": "Plato"
+  },
+  {
+    "quote": "Opinion is the medium between knowledge and ignorance.",
+    "author": "Plato"
+  },
+  {
+    "quote": "The beginning is the most important part of the work.",
+    "author": "Plato"
+  },
+  {
+    "quote": "Man is by nature a political animal.",
+    "author": "Aristotle"
+  },
+  {
+    "quote": "We are what we repeatedly do.",
+    "author": "Aristotle"
+  },
+  {
+    "quote": "Happiness depends upon ourselves.",
+    "author": "Aristotle"
+  },
+  {
+    "quote": "It is the mark of an educated mind to be able to entertain a thought without accepting it.",
+    "author": "Aristotle"
+  },
+  {
+    "quote": "The roots of education are bitter, but the fruit is sweet.",
+    "author": "Aristotle"
+  },
+  {
+    "quote": "Knowing yourself is the beginning of all wisdom.",
+    "author": "Aristotle"
+  },
+  {
+    "quote": "Nothing great was ever achieved without enthusiasm.",
+    "author": "Ralph Waldo Emerson"
+  },
+  {
+    "quote": "No man is free who is not master of himself.",
+    "author": "Epictetus"
+  },
+  {
+    "quote": "It’s not what happens to you, but how you react to it that matters.",
+    "author": "Epictetus"
+  },
+  {
+    "quote": "We have two ears and one mouth so that we can listen twice as much as we speak.",
+    "author": "Epictetus"
+  },
+  {
+    "quote": "First say to yourself what you would be; and then do what you have to do.",
+    "author": "Epictetus"
+  },
+  {
+    "quote": "The happiness of your life depends upon the quality of your thoughts.",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "quote": "You have power over your mind—not outside events.",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "quote": "The soul becomes dyed with the colour of its thoughts.",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "quote": "Waste no more time arguing about what a good man should be. Be one.",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "quote": "If it is not right, do not do it; if it is not true, do not say it.",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "quote": "The best revenge is to be unlike him who performed the injury.",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "quote": "He who has overcome his fears will truly be free.",
+    "author": "Aristotle"
+  },
+  {
+    "quote": "Death is nothing to us.",
+    "author": "Epicurus"
+  },
+  {
+    "quote": "Of all the means to insure happiness throughout the whole life, by far the most important is the acquisition of friends.",
+    "author": "Epicurus"
+  },
+  {
+    "quote": "Not what we have, but what we enjoy, constitutes our abundance.",
+    "author": "Epicurus"
+  },
+  {
+    "quote": "Empty is the argument of the philosopher which does not relieve any human suffering.",
+    "author": "Epicurus"
+  },
+  {
+    "quote": "A journey of a thousand miles begins with a single step.",
+    "author": "Lao Tzu"
+  },
+  {
+    "quote": "Knowing others is intelligence; knowing yourself is true wisdom.",
+    "author": "Lao Tzu"
+  },
+  {
+    "quote": "He who knows others is wise; he who knows himself is enlightened.",
+    "author": "Lao Tzu"
+  },
+  {
+    "quote": "When I let go of what I am, I become what I might be.",
+    "author": "Lao Tzu"
+  },
+  {
+    "quote": "Silence is a source of great strength.",
+    "author": "Lao Tzu"
+  },
+  {
+    "quote": "The softest thing overcomes the hardest thing.",
+    "author": "Lao Tzu"
+  },
+  {
+    "quote": "The way to do is to be.",
+    "author": "Lao Tzu"
+  },
+  {
+    "quote": "When there is no desire, all things are at peace.",
+    "author": "Lao Tzu"
+  },
+  {
+    "quote": "What you think, you become.",
+    "author": "Buddha"
+  },
+  {
+    "quote": "Peace comes from within. Do not seek it without.",
+    "author": "Buddha"
+  },
+  {
+    "quote": "The mind is everything. What you think you become.",
+    "author": "Buddha"
+  },
+  {
+    "quote": "Holding onto anger is like drinking poison and expecting the other person to die.",
+    "author": "Buddha"
+  },
+  {
+    "quote": "Three things cannot be long hidden: the sun, the moon, and the truth.",
+    "author": "Buddha"
+  },
+  {
+    "quote": "No one saves us but ourselves. No one can and no one may. We ourselves must walk the path.",
+    "author": "Buddha"
+  },
+  {
+    "quote": "All that we are is the result of what we have thought.",
+    "author": "Buddha"
+  },
+  {
+    "quote": "Better than a thousand hollow words is one word that brings peace.",
+    "author": "Buddha"
+  },
+  {
+    "quote": "What is conquered by force can be lost again.",
+    "author": "Lao Tzu"
+  },
+  {
+    "quote": "He who controls others may be powerful, but he who has mastered himself is mightier still.",
+    "author": "Lao Tzu"
+  },
+  {
+    "quote": "Knowing when you have enough is to be rich.",
+    "author": "Lao Tzu"
+  },
+  {
+    "quote": "The greatest glory in living lies not in never falling, but in rising every time we fall.",
+    "author": "Often attributed to Confucius"
+  },
+  {
+    "quote": "The ends justify the means.",
+    "author": "Commonly attributed to Niccolò Machiavelli"
+  },
+  {
+    "quote": "It is better to be feared than loved, if one cannot be both.",
+    "author": "Niccolò Machiavelli"
+  },
+  {
+    "quote": "Everyone sees what you appear to be, few experience what you really are.",
+    "author": "Niccolò Machiavelli"
+  },
+  {
+    "quote": "Man is born free, and everywhere he is in chains.",
+    "author": "Jean-Jacques Rousseau"
+  },
+  {
+    "quote": "The strongest is never strong enough to be always the master, unless he transforms strength into right.",
+    "author": "Jean-Jacques Rousseau"
+  },
+  {
+    "quote": "I think, therefore I am.",
+    "author": "René Descartes"
+  },
+  {
+    "quote": "The reading of all good books is like conversation with the finest minds of past centuries.",
+    "author": "René Descartes"
+  },
+  {
+    "quote": "It is not enough to have a good mind; the important thing is to use it well.",
+    "author": "René Descartes"
+  },
+  {
+    "quote": "Knowledge itself is power.",
+    "author": "Francis Bacon"
+  },
+  {
+    "quote": "Some books are to be tasted, others to be swallowed, and some few to be chewed and digested.",
+    "author": "Francis Bacon"
+  },
+  {
+    "quote": "The greatest happiness consists in the absence of fear.",
+    "author": "Thomas Hobbes"
+  },
+  {
+    "quote": "No man's knowledge here can go beyond his experience.",
+    "author": "John Locke"
+  },
+  {
+    "quote": "Where there is no property, there is no injustice.",
+    "author": "John Locke"
+  },
+  {
+    "quote": "The natural progress of things is for liberty to yield and government to gain ground.",
+    "author": "Thomas Jefferson"
+  },
+  {
+    "quote": "The life of man, solitary, poor, nasty, brutish, and short.",
+    "author": "Thomas Hobbes"
+  },
+  {
+    "quote": "Dare to know!",
+    "author": "Immanuel Kant"
+  },
+  {
+    "quote": "Act only according to that maxim whereby you can, at the same time, will that it should become a universal law.",
+    "author": "Immanuel Kant"
+  },
+  {
+    "quote": "Science is organized knowledge. Wisdom is organized life.",
+    "author": "Immanuel Kant"
+  },
+  {
+    "quote": "Sapere aude.",
+    "author": "Immanuel Kant"
+  },
+  {
+    "quote": "He who has a why to live can bear almost any how.",
+    "author": "Friedrich Nietzsche"
+  },
+  {
+    "quote": "That which does not kill us makes us stronger.",
+    "author": "Friedrich Nietzsche"
+  },
+  {
+    "quote": "God is dead.",
+    "author": "Friedrich Nietzsche"
+  },
+  {
+    "quote": "Without music, life would be a mistake.",
+    "author": "Friedrich Nietzsche"
+  },
+  {
+    "quote": "Become who you are.",
+    "author": "Friedrich Nietzsche"
+  },
+  {
+    "quote": "There are no facts, only interpretations.",
+    "author": "Friedrich Nietzsche"
+  },
+  {
+    "quote": "The individual has always had to struggle to keep from being overwhelmed by the tribe.",
+    "author": "Friedrich Nietzsche"
+  },
+  {
+    "quote": "One must still have chaos in oneself to be able to give birth to a dancing star.",
+    "author": "Friedrich Nietzsche"
+  },
+  {
+    "quote": "He who fights with monsters should look to it that he himself does not become a monster.",
+    "author": "Friedrich Nietzsche"
+  },
+  {
+    "quote": "Freedom is the recognition of necessity.",
+    "author": "G. W. F. Hegel"
+  },
+  {
+    "quote": "The truth is the whole.",
+    "author": "G. W. F. Hegel"
+  },
+  {
+    "quote": "Man is condemned to be free.",
+    "author": "Jean-Paul Sartre"
+  },
+  {
+    "quote": "Existence precedes essence.",
+    "author": "Jean-Paul Sartre"
+  },
+  {
+    "quote": "Hell is other people.",
+    "author": "Jean-Paul Sartre"
+  },
+  {
+    "quote": "Life begins on the other side of despair.",
+    "author": "Jean-Paul Sartre"
+  },
+  {
+    "quote": "One must imagine Sisyphus happy.",
+    "author": "Albert Camus"
+  },
+  {
+    "quote": "In the midst of winter, I found there was, within me, an invincible summer.",
+    "author": "Albert Camus"
+  },
+  {
+    "quote": "Should I kill myself, or have a cup of coffee?",
+    "author": "Albert Camus"
+  },
+  {
+    "quote": "The absurd is born of the confrontation between the human need and the unreasonable silence of the world.",
+    "author": "Albert Camus"
+  },
+  {
+    "quote": "The only way to deal with an unfree world is to become so absolutely free that your very existence is an act of rebellion.",
+    "author": "Albert Camus"
+  },
+  {
+    "quote": "What is happiness? The feeling that power is growing.",
+    "author": "Friedrich Nietzsche"
+  },
+  {
+    "quote": "We are our choices.",
+    "author": "Jean-Paul Sartre"
+  },
+  {
+    "quote": "Life can only be understood backwards; but it must be lived forwards.",
+    "author": "Søren Kierkegaard"
+  },
+  {
+    "quote": "People demand freedom of speech as a compensation for the freedom of thought which they seldom use.",
+    "author": "Søren Kierkegaard"
+  },
+  {
+    "quote": "The most common form of despair is not being who you are.",
+    "author": "Søren Kierkegaard"
+  },
+  {
+    "quote": "Anxiety is the dizziness of freedom.",
+    "author": "Søren Kierkegaard"
+  },
+  {
+    "quote": "The limits of my language mean the limits of my world.",
+    "author": "Ludwig Wittgenstein"
+  },
+  {
+    "quote": "Whereof one cannot speak, thereof one must be silent.",
+    "author": "Ludwig Wittgenstein"
+  },
+  {
+    "quote": "We live in the best of all possible worlds.",
+    "author": "Gottfried Wilhelm Leibniz"
+  },
+  {
+    "quote": "The purpose of philosophy is to show the fly the way out of the fly-bottle.",
+    "author": "Ludwig Wittgenstein"
+  },
+  {
+    "quote": "The mass of men lead lives of quiet desperation.",
+    "author": "Henry David Thoreau"
+  },
+  {
+    "quote": "Simplify, simplify.",
+    "author": "Henry David Thoreau"
+  },
+  {
+    "quote": "Go confidently in the direction of your dreams! Live the life you’ve imagined.",
+    "author": "Henry David Thoreau"
+  },
+  {
+    "quote": "Disobedience is the true foundation of liberty.",
+    "author": "Henry David Thoreau"
+  },
+  {
+    "quote": "Rather than love, than money, than fame, give me truth.",
+    "author": "Henry David Thoreau"
+  },
+  {
+    "quote": "The price of anything is the amount of life you exchange for it.",
+    "author": "Henry David Thoreau"
+  },
+  {
+    "quote": "We are all in the gutter, but some of us are looking at the stars.",
+    "author": "Oscar Wilde"
+  },
+  {
+    "quote": "To live is the rarest thing in the world. Most people exist, that is all.",
+    "author": "Oscar Wilde"
+  },
+  {
+    "quote": "Experience is simply the name we give our mistakes.",
+    "author": "Oscar Wilde"
+  },
+  {
+    "quote": "Always forgive your enemies; nothing annoys them so much.",
+    "author": "Oscar Wilde"
+  },
+  {
+    "quote": "Life imitates art far more than art imitates life.",
+    "author": "Oscar Wilde"
+  },
+  {
+    "quote": "The truth is rarely pure and never simple.",
+    "author": "Oscar Wilde"
+  },
+  {
+    "quote": "Be yourself; everyone else is already taken.",
+    "author": "Oscar Wilde"
+  },
+  {
+    "quote": "We are what we pretend to be, so we must be careful what we pretend to be.",
+    "author": "Kurt Vonnegut"
+  },
+  {
+    "quote": "Everything was beautiful and nothing hurt.",
+    "author": "Kurt Vonnegut"
+  },
+  {
+    "quote": "Not all those who wander are lost.",
+    "author": "J. R. R. Tolkien"
+  },
+  {
+    "quote": "All we have to decide is what to do with the time that is given us.",
+    "author": "J. R. R. Tolkien"
+  },
+  {
+    "quote": "There is some good in this world, and it’s worth fighting for.",
+    "author": "J. R. R. Tolkien"
+  },
+  {
+    "quote": "Even the smallest person can change the course of the future.",
+    "author": "J. R. R. Tolkien"
+  },
+  {
+    "quote": "To be, or not to be: that is the question.",
+    "author": "William Shakespeare"
+  },
+  {
+    "quote": "All the world’s a stage, and all the men and women merely players.",
+    "author": "William Shakespeare"
+  },
+  {
+    "quote": "There is nothing either good or bad, but thinking makes it so.",
+    "author": "William Shakespeare"
+  },
+  {
+    "quote": "Brevity is the soul of wit.",
+    "author": "William Shakespeare"
+  },
+  {
+    "quote": "What’s past is prologue.",
+    "author": "William Shakespeare"
+  },
+  {
+    "quote": "We know what we are, but know not what we may be.",
+    "author": "William Shakespeare"
+  },
+  {
+    "quote": "This above all: to thine own self be true.",
+    "author": "William Shakespeare"
+  },
+  {
+    "quote": "The fault, dear Brutus, is not in our stars, but in ourselves.",
+    "author": "William Shakespeare"
+  },
+  {
+    "quote": "We are such stuff as dreams are made on.",
+    "author": "William Shakespeare"
+  },
+  {
+    "quote": "All happy families are alike; each unhappy family is unhappy in its own way.",
+    "author": "Leo Tolstoy"
+  },
+  {
+    "quote": "Everyone thinks of changing the world, but no one thinks of changing himself.",
+    "author": "Leo Tolstoy"
+  },
+  {
+    "quote": "If you want to be happy, be.",
+    "author": "Leo Tolstoy"
+  },
+  {
+    "quote": "We can know only that we know nothing. And that is the highest degree of human wisdom.",
+    "author": "Leo Tolstoy"
+  },
+  {
+    "quote": "Nothing can bring you peace but yourself.",
+    "author": "Ralph Waldo Emerson"
+  },
+  {
+    "quote": "For every minute you are angry you lose sixty seconds of happiness.",
+    "author": "Ralph Waldo Emerson"
+  },
+  {
+    "quote": "What lies behind us and what lies before us are tiny matters compared to what lies within us.",
+    "author": "Ralph Waldo Emerson"
+  },
+  {
+    "quote": "It is not length of life, but depth of life.",
+    "author": "Ralph Waldo Emerson"
+  },
+  {
+    "quote": "The journey, not the arrival, matters.",
+    "author": "T. S. Eliot"
+  },
+  {
+    "quote": "Only those who will risk going too far can possibly find out how far one can go.",
+    "author": "T. S. Eliot"
+  },
+  {
+    "quote": "Humankind cannot bear very much reality.",
+    "author": "T. S. Eliot"
+  },
+  {
+    "quote": "The road of excess leads to the palace of wisdom.",
+    "author": "William Blake"
+  },
+  {
+    "quote": "Energy is eternal delight.",
+    "author": "William Blake"
+  },
+  {
+    "quote": "No bird soars too high if he soars with his own wings.",
+    "author": "William Blake"
+  },
+  {
+    "quote": "I am the master of my fate: I am the captain of my soul.",
+    "author": "William Ernest Henley"
+  },
+  {
+    "quote": "Hope is the thing with feathers that perches in the soul.",
+    "author": "Emily Dickinson"
+  },
+  {
+    "quote": "Forever is composed of nows.",
+    "author": "Emily Dickinson"
+  },
+  {
+    "quote": "You must change your life.",
+    "author": "Rainer Maria Rilke"
+  },
+  {
+    "quote": "Let everything happen to you: beauty and terror. Just keep going. No feeling is final.",
+    "author": "Rainer Maria Rilke"
+  },
+  {
+    "quote": "Live your questions now.",
+    "author": "Rainer Maria Rilke"
+  },
+  {
+    "quote": "To live is to suffer, to survive is to find some meaning in the suffering.",
+    "author": "Often attributed to Viktor Frankl"
+  },
+  {
+    "quote": "When we are no longer able to change a situation, we are challenged to change ourselves.",
+    "author": "Viktor Frankl"
+  },
+  {
+    "quote": "Everything can be taken from a man but one thing: the last of the human freedoms—to choose one’s attitude in a given set of circumstances.",
+    "author": "Viktor Frankl"
+  },
+  {
+    "quote": "The struggle itself toward the heights is enough to fill a man’s heart.",
+    "author": "Albert Camus"
+  },
+  {
+    "quote": "Freedom is nothing but a chance to be better.",
+    "author": "Albert Camus"
+  },
+  {
+    "quote": "Nobody realizes that some people expend tremendous energy merely to be normal.",
+    "author": "Albert Camus"
+  },
+  {
+    "quote": "Live to the point of tears.",
+    "author": "Albert Camus"
+  },
+  {
+    "quote": "Freedom is what you do with what’s been done to you.",
+    "author": "Jean-Paul Sartre"
+  },
+  {
+    "quote": "If you are lonely when you’re alone, you are in bad company.",
+    "author": "Jean-Paul Sartre"
+  },
+  {
+    "quote": "Life has no meaning a priori. It is up to you to give it a meaning.",
+    "author": "Jean-Paul Sartre"
+  },
+  {
+    "quote": "The important thing is not to stop questioning.",
+    "author": "Albert Einstein"
+  },
+  {
+    "quote": "Imagination is more important than knowledge.",
+    "author": "Albert Einstein"
+  },
+  {
+    "quote": "Life is like riding a bicycle. To keep your balance, you must keep moving.",
+    "author": "Albert Einstein"
+  },
+  {
+    "quote": "The measure of intelligence is the ability to change.",
+    "author": "Albert Einstein"
+  },
+  {
+    "quote": "In the middle of difficulty lies opportunity.",
+    "author": "Albert Einstein"
+  },
+  {
+    "quote": "Peace cannot be kept by force; it can only be achieved by understanding.",
+    "author": "Albert Einstein"
+  },
+  {
+    "quote": "We cannot solve our problems with the same thinking we used when we created them.",
+    "author": "Albert Einstein"
+  },
+  {
+    "quote": "All men are created equal.",
+    "author": "Thomas Jefferson"
+  },
+  {
+    "quote": "The tree of liberty must be refreshed from time to time with the blood of patriots and tyrants.",
+    "author": "Thomas Jefferson"
+  },
+  {
+    "quote": "Give me liberty, or give me death!",
+    "author": "Patrick Henry"
+  },
+  {
+    "quote": "Those who deny freedom to others deserve it not for themselves.",
+    "author": "Abraham Lincoln"
+  },
+  {
+    "quote": "Government of the people, by the people, for the people, shall not perish from the Earth.",
+    "author": "Abraham Lincoln"
+  },
+  {
+    "quote": "Nearly all men can stand adversity, but if you want to test a man’s character, give him power.",
+    "author": "Abraham Lincoln"
+  },
+  {
+    "quote": "A house divided against itself cannot stand.",
+    "author": "Abraham Lincoln"
+  },
+  {
+    "quote": "Power tends to corrupt, and absolute power corrupts absolutely.",
+    "author": "Lord Acton"
+  },
+  {
+    "quote": "If men were angels, no government would be necessary.",
+    "author": "James Madison"
+  },
+  {
+    "quote": "Those who make peaceful revolution impossible will make violent revolution inevitable.",
+    "author": "John F. Kennedy"
+  },
+  {
+    "quote": "Ask not what your country can do for you—ask what you can do for your country.",
+    "author": "John F. Kennedy"
+  },
+  {
+    "quote": "The only thing we have to fear is fear itself.",
+    "author": "Franklin D. Roosevelt"
+  },
+  {
+    "quote": "Injustice anywhere is a threat to justice everywhere.",
+    "author": "Martin Luther King Jr."
+  },
+  {
+    "quote": "The time is always right to do what is right.",
+    "author": "Martin Luther King Jr."
+  },
+  {
+    "quote": "Faith is taking the first step even when you don’t see the whole staircase.",
+    "author": "Martin Luther King Jr."
+  },
+  {
+    "quote": "Darkness cannot drive out darkness; only light can do that.",
+    "author": "Martin Luther King Jr."
+  },
+  {
+    "quote": "Freedom is never voluntarily given by the oppressor; it must be demanded by the oppressed.",
+    "author": "Martin Luther King Jr."
+  },
+  {
+    "quote": "I have a dream.",
+    "author": "Martin Luther King Jr."
+  },
+  {
+    "quote": "All animals are equal, but some animals are more equal than others.",
+    "author": "George Orwell"
+  },
+  {
+    "quote": "Freedom is the freedom to say that two plus two make four. If that is granted, all else follows.",
+    "author": "George Orwell"
+  },
+  {
+    "quote": "Political language is designed to make lies sound truthful and murder respectable, and to give an appearance of solidity to pure wind.",
+    "author": "George Orwell"
+  },
+  {
+    "quote": "Who controls the past controls the future. Who controls the present controls the past.",
+    "author": "George Orwell"
+  },
+  {
+    "quote": "War is peace. Freedom is slavery. Ignorance is strength.",
+    "author": "George Orwell"
+  },
+  {
+    "quote": "It does not do to dwell on dreams and forget to live.",
+    "author": "J. K. Rowling"
+  },
+  {
+    "quote": "It is our choices that show what we truly are, far more than our abilities.",
+    "author": "J. K. Rowling"
+  },
+  {
+    "quote": "Happiness can be found even in the darkest of times, if one only remembers to turn on the light.",
+    "author": "J. K. Rowling"
+  },
+  {
+    "quote": "Fear is the mind-killer.",
+    "author": "Frank Herbert"
+  },
+  {
+    "quote": "The future is already here—it’s just not evenly distributed.",
+    "author": "William Gibson"
+  },
+  {
+    "quote": "The world breaks everyone and afterward many are strong at the broken places.",
+    "author": "Ernest Hemingway"
+  },
+  {
+    "quote": "Courage is grace under pressure.",
+    "author": "Ernest Hemingway"
+  },
+  {
+    "quote": "The purpose of life is not to be happy. It is to be useful, to be honorable, to be compassionate.",
+    "author": "Ralph Waldo Emerson"
+  },
+  {
+    "quote": "The greatest wealth is to live content with little.",
+    "author": "Epicurus"
+  },
+  {
+    "quote": "It is not so much our friend’s help that helps us, as the confidence of their help.",
+    "author": "Epicurus"
+  },
+  {
+    "quote": "He who is not satisfied with a little, is satisfied with nothing.",
+    "author": "Epicurus"
+  },
+  {
+    "quote": "Men are disturbed not by things, but by the views which they take of things.",
+    "author": "Epictetus"
+  },
+  {
+    "quote": "No great thing is created suddenly.",
+    "author": "Epictetus"
+  },
+  {
+    "quote": "The impediment to action advances action. What stands in the way becomes the way.",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "quote": "When you arise in the morning, think of what a privilege it is to be alive.",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "quote": "Do every act of your life as though it were the last act of your life.",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "quote": "Nature does not hurry, yet everything is accomplished.",
+    "author": "Lao Tzu"
+  },
+  {
+    "quote": "Those who know do not speak. Those who speak do not know.",
+    "author": "Lao Tzu"
+  },
+  {
+    "quote": "If you do not change direction, you may end up where you are heading.",
+    "author": "Lao Tzu"
+  },
+  {
+    "quote": "The only wealth is life.",
+    "author": "Lao Tzu"
+  },
+  {
+    "quote": "The universe is change: life is opinion.",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "quote": "Everything we hear is an opinion, not a fact. Everything we see is a perspective, not the truth.",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "quote": "The present is theirs; the future, for which I really worked, is mine.",
+    "author": "Nikola Tesla"
+  },
+  {
+    "quote": "The individual is but a drop, the race is a river.",
+    "author": "Nikola Tesla"
+  },
+  {
+    "quote": "I have not failed. I’ve just found 10,000 ways that won’t work.",
+    "author": "Thomas Edison"
+  },
+  {
+    "quote": "Whether you think you can or you think you can’t, you’re right.",
+    "author": "Henry Ford"
+  },
+  {
+    "quote": "The future belongs to those who believe in the beauty of their dreams.",
+    "author": "Eleanor Roosevelt"
+  },
+  {
+    "quote": "No one can make you feel inferior without your consent.",
+    "author": "Eleanor Roosevelt"
+  },
+  {
+    "quote": "Do what you feel in your heart to be right—for you’ll be criticized anyway.",
+    "author": "Eleanor Roosevelt"
+  },
+  {
+    "quote": "The only way to do great work is to love what you do.",
+    "author": "Steve Jobs"
+  },
+  {
+    "quote": "Stay hungry, stay foolish.",
+    "author": "Steve Jobs"
+  }
+]

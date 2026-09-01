@@ -19,6 +19,8 @@
 
 # production
 /build
+data/
+!app/data
 
 # misc
 .DS_Store

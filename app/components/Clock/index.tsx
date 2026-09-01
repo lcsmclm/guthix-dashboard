@@ -27,18 +27,20 @@ export default function Clock() {
 
   return (
     <div className="flex flex-col flex-3">
-      <p>Toronto ///// {date}</p>
-      <h1
-        className="
-  text-[4rem]
-  mt-2
-  leading-none
-  text-[var(--background)]
-  [text-shadow:-1px_-1px_0_var(--accent),1px_-1px_0_var(--accent),-1px_1px_0_var(--accent),1px_1px_0_var(--accent)]
-"
-      >
-        {time}
-      </h1>
+      <p className="text-xl">{date}</p>
+      {time && (
+        <h1
+          className="
+            text-[4rem]
+            mt-2
+            leading-none
+            text-[var(--background)]
+            [text-shadow:-1px_-1px_0_var(--accent),1px_-1px_0_var(--accent),-1px_1px_0_var(--accent),1px_1px_0_var(--accent)]
+            "
+        >
+          {time}
+        </h1>
+      )}
     </div>
   );
 }
