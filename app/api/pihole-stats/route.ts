@@ -1,136 +1,107 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
-const PIHOLE_URL = process.env.PIHOLE_IP;
-const APP_PASSWORD = process.env.PIHOLE_APP_PASS;
+type Direction = "south" | "north" | "east" | "west";
 
-// Cache the SID in the Next.js server process
-let piHoleSid: string | null = null;
+const TTC_URLS: Record<Direction, string | undefined> = {
+  south: process.env.TTC_SOUTH_URL,
+  north: process.env.TTC_NORTH_URL,
+  east: process.env.TTC_EAST_URL,
+  west: process.env.TTC_WEST_URL,
+};
 
-async function authenticate() {
-  if (!APP_PASSWORD) {
-    throw new Error("PIHOLE_APP_PASS is not configured");
-  }
+function isDirection(value: string | null): value is Direction {
+  return (
+    value === "south" ||
+    value === "north" ||
+    value === "east" ||
+    value === "west"
+  );
+}
 
-  console.log("Authenticating with Pi-hole...");
+export async function GET(request: NextRequest) {
+  const direction = request.nextUrl.searchParams.get("direction");
 
-  const response = await fetch(`${PIHOLE_URL}/api/auth`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({
-      password: APP_PASSWORD,
-    }),
-    cache: "no-store",
-  });
-
-  const data = await response.json();
-
-  if (!response.ok || !data.session?.valid) {
-    throw new Error(
-      data.session?.message ||
-        data.error?.message ||
-        `Pi-hole authentication failed (${response.status})`,
+  if (!isDirection(direction)) {
+    return NextResponse.json(
+      {
+        error:
+          "Invalid or missing direction. Expected: south, north, east, or west.",
+      },
+      { status: 400 },
     );
   }
 
-  piHoleSid = data.session.sid;
+  const configuredUrl = TTC_URLS[direction];
 
-  console.log("Pi-hole authentication successful");
+  if (!configuredUrl) {
+    console.error(`Missing TTC URL configuration for "${direction}"`);
 
-  return piHoleSid;
-}
+    return NextResponse.json(
+      { error: `TTC ${direction} URL is not configured` },
+      { status: 500 },
+    );
+  }
 
-async function getStats(sid: string) {
-  return fetch(`${PIHOLE_URL}/api/stats/summary`, {
-    method: "GET",
-    headers: {
-      Accept: "application/json",
+  let url: URL;
 
-      // Pi-hole v6 SID header
-      "X-FTL-SID": sid,
-    },
-    cache: "no-store",
-  });
-}
-
-export async function GET() {
   try {
-    if (!APP_PASSWORD) {
-      return NextResponse.json(
-        {
-          error: "Server missing PIHOLE_APP_PASS configuration",
+    url = new URL(configuredUrl);
+  } catch {
+    console.error(`Invalid TTC URL configured for "${direction}"`);
+
+    return NextResponse.json(
+      { error: `Invalid TTC URL configured for ${direction}` },
+      { status: 500 },
+    );
+  }
+
+  // Forward any query parameters except our internal routing parameter.
+  request.nextUrl.searchParams.forEach((value, key) => {
+    if (key !== "direction") {
+      url.searchParams.set(key, value);
+    }
+  });
+
+  try {
+    const response = await fetch(url, {
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    });
+
+    const body = await response.text();
+
+    if (!response.ok) {
+      console.error(`TTC API error [${direction}]: ${response.status}`, body);
+
+      return new NextResponse(body || `TTC API returned ${response.status}`, {
+        status: response.status,
+        headers: {
+          "Content-Type": response.headers.get("Content-Type") ?? "text/plain",
         },
-        { status: 500 },
-      );
+      });
     }
 
-    // -----------------------------------------
-    // 1. Get an existing SID or authenticate
-    // -----------------------------------------
-
-    if (!piHoleSid) {
-      await authenticate();
-    }
-
-    // -----------------------------------------
-    // 2. Get stats using cached SID
-    // -----------------------------------------
-
-    let statsResponse = await getStats(piHoleSid!);
-
-    // -----------------------------------------
-    // 3. If SID expired, authenticate again
-    // -----------------------------------------
-
-    if (statsResponse.status === 401) {
-      console.log("Pi-hole SID expired. Re-authenticating...");
-
-      piHoleSid = null;
-
-      await authenticate();
-
-      statsResponse = await getStats(piHoleSid!);
-    }
-
-    // -----------------------------------------
-    // 4. Handle errors
-    // -----------------------------------------
-
-    if (!statsResponse.ok) {
-      const errorData = await statsResponse.json().catch(() => null);
-
-      return NextResponse.json(
-        {
-          error:
-            errorData?.error?.message ||
-            `Pi-hole stats request failed (${statsResponse.status})`,
-        },
-        {
-          status: statsResponse.status,
-        },
-      );
-    }
-
-    // -----------------------------------------
-    // 5. Return stats
-    // -----------------------------------------
-
-    const statsData = await statsResponse.json();
-
-    return NextResponse.json(statsData);
+    return new NextResponse(body, {
+      status: 200,
+      headers: {
+        "Content-Type":
+          response.headers.get("Content-Type") ?? "application/json",
+        "Cache-Control": "no-store",
+      },
+    });
   } catch (error) {
-    console.error("Pi-hole API error:", error);
+    console.error(`TTC request failed [${direction}]`, error);
 
     return NextResponse.json(
       {
         error:
           error instanceof Error
             ? error.message
-            : "Internal server error connecting to Pi-hole",
+            : "Internal server error connecting to TTC",
       },
-      { status: 500 },
+      { status: 502 },
     );
   }
 }

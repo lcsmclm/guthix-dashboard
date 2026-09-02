@@ -1,17 +1,9 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import TimerLoader from "../TimerLoader";
-const urls = {
-  south: process.env.NEXT_PUBLIC_SOUTH_TTC_URL as string,
-  north: process.env.NEXT_PUBLIC_NORTH_TTC_URL as string,
-  east: process.env.NEXT_PUBLIC_EAST_TTC_URL as string,
-  west: process.env.NEXT_PUBLIC_WEST_TTC_URL as string,
-};
 
-/* -------------------------------------------------------------------------- */
-/* Types                                                                      */
-/* -------------------------------------------------------------------------- */
+type Direction = "south" | "north" | "east" | "west";
 
 type TrainData = {
   nextTrains: string;
@@ -32,94 +24,33 @@ type ScheduleSectionProps = {
   timerKey?: number;
 };
 
-/* -------------------------------------------------------------------------- */
-/* API helpers                                                                */
-/* -------------------------------------------------------------------------- */
+type TTCData = {
+  south: TrainData | null;
+  north: TrainData | null;
+  east: BusData[] | null;
+  west: BusData[] | null;
+};
 
-async function getTrainData(url: string): Promise<TrainData | null> {
-  try {
-    const response = await fetch(url, {
-      cache: "no-store",
-    });
+const DIRECTIONS: Direction[] = ["south", "north", "east", "west"];
 
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}: ${url}`);
-    }
+const EMPTY_DATA: TTCData = {
+  south: null,
+  north: null,
+  east: null,
+  west: null,
+};
 
-    const data: unknown = await response.json();
+async function getTTCData(direction: Direction) {
+  const response = await fetch(`/api/ttc?direction=${direction}`, {
+    cache: "no-store",
+  });
 
-    if (!Array.isArray(data) || data.length === 0) {
-      return null;
-    }
-
-    const train = data[0];
-
-    if (
-      typeof train !== "object" ||
-      train === null ||
-      !("nextTrains" in train) ||
-      !("directionText" in train)
-    ) {
-      return null;
-    }
-
-    const typedTrain = train as {
-      nextTrains: unknown;
-      directionText: unknown;
-    };
-
-    if (
-      typeof typedTrain.nextTrains !== "string" ||
-      typeof typedTrain.directionText !== "string"
-    ) {
-      return null;
-    }
-
-    return {
-      nextTrains: typedTrain.nextTrains,
-      directionText: typedTrain.directionText,
-    };
-  } catch (error) {
-    console.error("Train fetch error:", error);
-    return null;
+  if (!response.ok) {
+    throw new Error(`TTC ${direction} request failed: ${response.status}`);
   }
+
+  return response.json();
 }
-
-async function getBusData(url: string): Promise<BusData[] | null> {
-  try {
-    const response = await fetch(url, {
-      cache: "no-store",
-    });
-
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}: ${url}`);
-    }
-
-    const data: unknown = await response.json();
-
-    if (!Array.isArray(data)) {
-      return null;
-    }
-
-    return data.filter(
-      (bus): bus is BusData =>
-        typeof bus === "object" &&
-        bus !== null &&
-        "destinationSign" in bus &&
-        "nextBusMinutes" in bus &&
-        typeof bus.destinationSign === "string" &&
-        (typeof bus.nextBusMinutes === "string" ||
-          typeof bus.nextBusMinutes === "number"),
-    );
-  } catch (error) {
-    console.error("Bus fetch error:", error);
-    return null;
-  }
-}
-
-/* -------------------------------------------------------------------------- */
-/* Schedule                                                                   */
-/* -------------------------------------------------------------------------- */
 
 function formatScheduleTime(time: ScheduleTime): string {
   const value = String(time);
@@ -141,7 +72,7 @@ function ScheduleList({ times }: { times: ScheduleTime[] }) {
       {times.map((time, index) => (
         <li
           key={`${time}-${index}`}
-          className={`border-t border-dashed border-stone text-xs p-1 ${
+          className={`border-t border-dashed border-stone p-1 text-xs ${
             index === times.length - 1 ? "border-b" : ""
           }`}
         >
@@ -159,8 +90,8 @@ function ScheduleSection({
   timerKey = 0,
 }: ScheduleSectionProps) {
   return (
-    <section className="relative border w-full border-dashed pb-6 p-4 flex flex-col justify-between">
-      <h2 className="min-h-[44px] text-secondary font-bold px-1 mb-4 text-sm flex gap-2">
+    <section className="relative flex w-full flex-col justify-between border border-dashed p-4 pb-6">
+      <h2 className="mb-4 flex min-h-[44px] gap-2 px-1 text-sm font-bold text-secondary">
         {title}
 
         {showTimer && (
@@ -169,7 +100,7 @@ function ScheduleSection({
             time={60000}
             size={14}
             strokeWidth={2}
-            className="text-primary top-0 right-0 m-2 absolute shrink-0"
+            className="absolute right-0 top-0 m-2 shrink-0 text-primary"
           />
         )}
       </h2>
@@ -179,113 +110,86 @@ function ScheduleSection({
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/* Main component                                                             */
-/* -------------------------------------------------------------------------- */
-
 export default function TTCWatch(): React.JSX.Element {
-  const [southTrain, setSouthTrain] = useState<TrainData | null>(null);
-  const [northTrain, setNorthTrain] = useState<TrainData | null>(null);
-  const [eastBus, setEastBus] = useState<BusData[] | null>(null);
-  const [westBus, setWestBus] = useState<BusData[] | null>(null);
-
+  const [data, setData] = useState<TTCData>(EMPTY_DATA);
   const [loading, setLoading] = useState(true);
   const [refreshCountdown, setRefreshCountdown] = useState(60);
-
-  // Changes every time the schedule refreshes.
-  // This forces TimerLoader to completely restart.
   const [timerKey, setTimerKey] = useState(0);
 
-  /* ------------------------------------------------------------------------ */
-  /* Fetch schedules                                                          */
-  /* ------------------------------------------------------------------------ */
-
-  const updateSchedules = useCallback(async () => {
-    try {
-      const [south, north, east, west] = await Promise.all([
-        getTrainData(urls.south),
-        getTrainData(urls.north),
-        getBusData(urls.east),
-        getBusData(urls.west),
-      ]);
-
-      setSouthTrain(south);
-      setNorthTrain(north);
-      setEastBus(east);
-      setWestBus(west);
-
-      // Reset the countdown.
-      setRefreshCountdown(60);
-
-      // Force TimerLoader to remount and restart.
-      setTimerKey((key) => key + 1);
-    } catch (error) {
-      console.error("Schedule update error:", error);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  /* ------------------------------------------------------------------------ */
-  /* Initial fetch + countdown                                                */
-  /* ------------------------------------------------------------------------ */
-
   useEffect(() => {
+    let cancelled = false;
+
+    async function updateSchedules() {
+      const results = await Promise.allSettled(
+        DIRECTIONS.map(async (direction) => ({
+          direction,
+          data: await getTTCData(direction),
+        })),
+      );
+
+      if (cancelled) {
+        return;
+      }
+
+      const nextData: TTCData = { ...data };
+
+      for (const result of results) {
+        if (result.status === "fulfilled") {
+          nextData[result.value.direction] = result.value.data;
+        } else {
+          console.error("TTC schedule update failed:", result.reason);
+        }
+      }
+
+      setData(nextData);
+      setLoading(false);
+      setRefreshCountdown(60);
+      setTimerKey((key) => key + 1);
+    }
+
     updateSchedules();
 
-    const interval = setInterval(() => {
-      setRefreshCountdown((current) => Math.max(current - 1, 0));
+    const countdown = setInterval(() => {
+      setRefreshCountdown((current) => {
+        if (current <= 1) {
+          updateSchedules();
+          return 60;
+        }
+
+        return current - 1;
+      });
     }, 1000);
 
-    return () => clearInterval(interval);
-  }, [updateSchedules]);
-
-  /* ------------------------------------------------------------------------ */
-  /* Refresh when countdown reaches zero                                      */
-  /* ------------------------------------------------------------------------ */
-
-  useEffect(() => {
-    if (refreshCountdown !== 0) {
-      return;
-    }
-
-    updateSchedules();
-  }, [refreshCountdown, updateSchedules]);
-
-  /* ------------------------------------------------------------------------ */
-  /* Loading                                                                  */
-  /* ------------------------------------------------------------------------ */
+    return () => {
+      cancelled = true;
+      clearInterval(countdown);
+    };
+  }, []);
 
   if (loading) {
     return <div>Loading...</div>;
   }
 
-  /* ------------------------------------------------------------------------ */
-  /* Schedule sections                                                        */
-  /* ------------------------------------------------------------------------ */
-
-  const sections: Omit<ScheduleSectionProps, "showTimer" | "timerKey">[] = [
+  const sections: ScheduleSectionProps[] = [
     {
-      title: northTrain?.directionText ?? "North",
-      times: northTrain?.nextTrains?.split(",") ?? [],
+      title: data.north?.directionText ?? "North",
+      times: data.north?.nextTrains?.split(",") ?? [],
+      showTimer: true,
+      timerKey,
     },
     {
-      title: southTrain?.directionText ?? "South",
-      times: southTrain?.nextTrains?.split(",") ?? [],
+      title: data.south?.directionText ?? "South",
+      times: data.south?.nextTrains?.split(",") ?? [],
     },
     {
-      title: eastBus?.[0]?.destinationSign ?? "East",
-      times: eastBus?.map((bus) => bus.nextBusMinutes) ?? [],
+      title: data.east?.[0]?.destinationSign ?? "East",
+      times: data.east?.map((bus) => bus.nextBusMinutes) ?? [],
     },
     {
-      title: westBus?.[0]?.destinationSign ?? "West",
-      times: westBus?.map((bus) => bus.nextBusMinutes) ?? [],
+      title: data.west?.[0]?.destinationSign ?? "West",
+      times: data.west?.map((bus) => bus.nextBusMinutes) ?? [],
     },
   ];
-
-  /* ------------------------------------------------------------------------ */
-  /* UI                                                                       */
-  /* ------------------------------------------------------------------------ */
 
   return (
     <div className="transit-schedule">
@@ -293,14 +197,10 @@ export default function TTCWatch(): React.JSX.Element {
         {sections.map((section, index) => (
           <Fragment key={`${section.title}-${index}`}>
             {index === 2 && (
-              <span className="border-r border-dashed border-stone block" />
+              <span className="block border-r border-dashed border-stone" />
             )}
 
-            <ScheduleSection
-              {...section}
-              showTimer={index === 0}
-              timerKey={timerKey}
-            />
+            <ScheduleSection {...section} />
           </Fragment>
         ))}
       </div>
