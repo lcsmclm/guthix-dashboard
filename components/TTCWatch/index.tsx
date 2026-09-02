@@ -2,7 +2,6 @@
 
 import { Fragment, useCallback, useEffect, useState } from "react";
 import TimerLoader from "../TimerLoader";
-
 const urls = {
   south: process.env.NEXT_PUBLIC_SOUTH_TTC_URL as string,
   north: process.env.NEXT_PUBLIC_NORTH_TTC_URL as string,
@@ -39,10 +38,12 @@ type ScheduleSectionProps = {
 
 async function getTrainData(url: string): Promise<TrainData | null> {
   try {
-    const response = await fetch(url);
+    const response = await fetch(url, {
+      cache: "no-store",
+    });
 
     if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
+      throw new Error(`HTTP ${response.status}: ${url}`);
     }
 
     const data: unknown = await response.json();
@@ -86,10 +87,12 @@ async function getTrainData(url: string): Promise<TrainData | null> {
 
 async function getBusData(url: string): Promise<BusData[] | null> {
   try {
-    const response = await fetch(url);
+    const response = await fetch(url, {
+      cache: "no-store",
+    });
 
     if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
+      throw new Error(`HTTP ${response.status}: ${url}`);
     }
 
     const data: unknown = await response.json();
@@ -214,7 +217,7 @@ export default function TTCWatch(): React.JSX.Element {
       // Reset the countdown.
       setRefreshCountdown(60);
 
-      // Force the TimerLoader to remount and restart.
+      // Force TimerLoader to remount and restart.
       setTimerKey((key) => key + 1);
     } catch (error) {
       console.error("Schedule update error:", error);
