@@ -91,7 +91,7 @@ function ScheduleSection({
 }: ScheduleSectionProps) {
   return (
     <section className="relative flex w-full flex-col justify-between border border-dashed p-4 pb-6">
-      <h2 className="mb-4 flex min-h-[44px] gap-2 px-1 text-sm font-bold text-secondary">
+      <h2 className="mb-2 flex min-h-[38px] gap-2 px-1 text-sm text-secondary">
         {title}
 
         {showTimer && (

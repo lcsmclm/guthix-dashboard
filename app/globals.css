@@ -69,3 +69,8 @@ body {
 .fc .fc-toolbar.fc-header-toolbar {
   margin-bottom: 0.5rem;
 }
+
+* {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}

@@ -188,14 +188,14 @@ export default function GoogleCalendar() {
         </div>
         <div className="flex-shrink-1 w-full text-right">
           <h2
-            className="text-xs cursor-pointer opacity-50 mb-4"
+            className="text-xs cursor-pointer opacity-50"
             onClick={() => setShowCalendars(!showCalendars)}
           >
             Calendars ({calendars.length})
           </h2>
 
           {showCalendars && (
-            <div className="flex gap-2 flex-wrap justify-end">
+            <div className="flex gap-2 flex-wrap mt-4 justify-end">
               {calendars.map((calendar) => (
                 <div
                   key={calendar.id}

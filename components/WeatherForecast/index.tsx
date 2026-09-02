@@ -676,7 +676,7 @@ export default function WeatherForecast() {
       {/* UPCOMING WEATHER */}
       {/* ==================================================== */}
 
-      <ul className="flex w-full flex-1 list-none flex-col p-0 text-xs border-l border-stone border-dashed py-4 pl-8 justify-center">
+      <ul className="flex w-full flex-1 list-none flex-col p-0 text-xs border-l border-stone border-dashed py-3 pl-6 justify-center">
         {weather?.forecast.map((day, index) => (
           <li
             key={day.date}
