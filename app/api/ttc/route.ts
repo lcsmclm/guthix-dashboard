@@ -1,12 +1,14 @@
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+
+/* -------------------------------------------------------------------------- */
+/* Types                                                                      */
+/* -------------------------------------------------------------------------- */
 
 type Direction = "south" | "north" | "east" | "west";
 
-type RouteContext = {
-  params: Promise<{
-    direction: string;
-  }>;
-};
+/* -------------------------------------------------------------------------- */
+/* Environment                                                                */
+/* -------------------------------------------------------------------------- */
 
 const TTC_URLS: Record<Direction, string | undefined> = {
   south: process.env.TTC_SOUTH_URL,
@@ -15,28 +17,38 @@ const TTC_URLS: Record<Direction, string | undefined> = {
   west: process.env.TTC_WEST_URL,
 };
 
-export async function GET(
-  request: NextRequest,
-  context: RouteContext,
-): Promise<Response> {
-  try {
-    const { direction } = await context.params;
+/* -------------------------------------------------------------------------- */
+/* GET                                                                        */
+/* -------------------------------------------------------------------------- */
 
-    if (!isDirection(direction)) {
-      return Response.json(
+export async function GET(request: NextRequest) {
+  try {
+    /* ---------------------------------------------------------------------- */
+    /* 1. Get direction from query string                                     */
+    /* ---------------------------------------------------------------------- */
+
+    const direction = request.nextUrl.searchParams.get("direction");
+
+    if (!direction || !isDirection(direction)) {
+      return NextResponse.json(
         {
-          error: `Invalid TTC direction: ${direction}`,
+          error:
+            "Invalid or missing direction. Expected: south, north, east, or west.",
         },
         { status: 400 },
       );
     }
 
+    /* ---------------------------------------------------------------------- */
+    /* 2. Get configured TTC URL                                              */
+    /* ---------------------------------------------------------------------- */
+
     const ttcUrl = TTC_URLS[direction];
 
     if (!ttcUrl) {
-      console.error(`Missing environment variable for TTC ${direction}`);
+      console.error(`Missing TTC URL configuration for: ${direction}`);
 
-      return Response.json(
+      return NextResponse.json(
         {
           error: `TTC ${direction} URL is not configured`,
         },
@@ -44,14 +56,41 @@ export async function GET(
       );
     }
 
-    console.log(`TTC proxy request [${direction}]:`, ttcUrl);
+    /* ---------------------------------------------------------------------- */
+    /* 3. Validate URL                                                        */
+    /* ---------------------------------------------------------------------- */
 
-    // Preserve query parameters, if there are any.
-    const url = new URL(ttcUrl);
+    let url: URL;
+
+    try {
+      url = new URL(ttcUrl);
+    } catch {
+      console.error(`Invalid TTC URL for ${direction}:`, ttcUrl);
+
+      return NextResponse.json(
+        {
+          error: `Invalid TTC URL configured for ${direction}`,
+        },
+        { status: 500 },
+      );
+    }
+
+    /* ---------------------------------------------------------------------- */
+    /* 4. Preserve additional query parameters                                */
+    /* ---------------------------------------------------------------------- */
 
     request.nextUrl.searchParams.forEach((value, key) => {
-      url.searchParams.set(key, value);
+      // Don't forward our internal routing parameter.
+      if (key !== "direction") {
+        url.searchParams.set(key, value);
+      }
     });
+
+    console.log(`TTC proxy request [${direction}]:`, url.toString());
+
+    /* ---------------------------------------------------------------------- */
+    /* 5. Request TTC server-side                                             */
+    /* ---------------------------------------------------------------------- */
 
     const response = await fetch(url.toString(), {
       method: "GET",
@@ -63,6 +102,10 @@ export async function GET(
 
     const body = await response.text();
 
+    /* ---------------------------------------------------------------------- */
+    /* 6. Handle TTC errors                                                   */
+    /* ---------------------------------------------------------------------- */
+
     if (!response.ok) {
       console.error(
         `TTC API error [${direction}]: ${response.status} ${response.statusText}`,
@@ -70,7 +113,7 @@ export async function GET(
         body,
       );
 
-      return new Response(body || `TTC API returned ${response.status}`, {
+      return new NextResponse(body || `TTC API returned ${response.status}`, {
         status: response.status,
         headers: {
           "Content-Type": response.headers.get("Content-Type") ?? "text/plain",
@@ -78,8 +121,12 @@ export async function GET(
       });
     }
 
-    return new Response(body, {
-      status: response.status,
+    /* ---------------------------------------------------------------------- */
+    /* 7. Return TTC response                                                 */
+    /* ---------------------------------------------------------------------- */
+
+    return new NextResponse(body, {
+      status: 200,
       headers: {
         "Content-Type":
           response.headers.get("Content-Type") ?? "application/json",
@@ -87,16 +134,23 @@ export async function GET(
       },
     });
   } catch (error) {
-    console.error("TTC proxy error:", error);
+    console.error("TTC API error:", error);
 
-    return Response.json(
+    return NextResponse.json(
       {
-        error: "Failed to fetch TTC data",
+        error:
+          error instanceof Error
+            ? error.message
+            : "Internal server error connecting to TTC",
       },
       { status: 500 },
     );
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Helpers                                                                    */
+/* -------------------------------------------------------------------------- */
 
 function isDirection(value: string): value is Direction {
   return (
