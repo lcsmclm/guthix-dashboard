@@ -24,4 +24,4 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:2200](http://localhost:2200) with your browser to see the result.

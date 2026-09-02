@@ -92,12 +92,28 @@ const jetbrainsMono = localFont({
 export const metadata: Metadata = {
   title: "GUTHIX // Dashboard",
   description: "",
+  icons: {
+    icon: [
+      { url: "/favicons/favicon.ico" }, // Default shortcut icon
+      { url: "/favicons/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+    ],
+    apple: [
+      {
+        url: "/favicons/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${jetbrainsMono.variable} h-full antialiased`}>
-      <body className="text-primary min-h-full flex flex-col">{children}</body>
+    <html
+      lang="en"
+      className={`${jetbrainsMono.variable} antialiased relative`}
+    >
+      <body className="text-primary min-h-full">{children}</body>
     </html>
   );
 }

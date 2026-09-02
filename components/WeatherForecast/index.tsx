@@ -461,14 +461,8 @@ export default function WeatherForecast() {
       }
 
       try {
-        console.log("[Weather] Starting refresh...");
-
         if (!coordinates) {
-          console.log("[Weather] Resolving location:", LOCATION);
-
           coordinates = await getCoordinates(controller.signal);
-
-          console.log("[Weather] Coordinates:", coordinates);
         }
 
         const [weatherData, airQualityData] = await Promise.all([
@@ -572,14 +566,14 @@ export default function WeatherForecast() {
   // ==========================================================
 
   return (
-    <div className="flex flex-1 gap-8 pt-4">
+    <div className="flex flex-1 gap-4">
       {/* ==================================================== */}
       {/* CURRENT WEATHER */}
       {/* ==================================================== */}
 
-      <div className="flex w-full max-w-[400px] flex-col">
+      <div className="flex flex-col pr-2">
         {/* Current header */}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1">
           {/* Temperature */}
           <p className="text-sm">
             <span className="text-2xl font-bold">
@@ -589,33 +583,6 @@ export default function WeatherForecast() {
             {" / "}
 
             <span>{temperatureF !== null ? `${temperatureF}°F` : "--"}</span>
-          </p>
-
-          {/* Condition */}
-          <p className="flex items-center gap-1 text-base">
-            {loading ? (
-              <>
-                <span aria-hidden="true" className="inline-block">
-                  …
-                </span>
-                Loading...
-              </>
-            ) : condition ? (
-              <>
-                <span aria-hidden="true" className="inline-block">
-                  {condition.icon}
-                </span>
-
-                {condition.label}
-              </>
-            ) : (
-              <>
-                <span aria-hidden="true" className="inline-block">
-                  {ICONS.unavailable}
-                </span>
-                Weather unavailable
-              </>
-            )}
           </p>
 
           {/* High / low */}
@@ -638,38 +605,67 @@ export default function WeatherForecast() {
               </li>
             )}
           </ul>
+          {/* Condition */}
+          <p className="flex items-center gap-1 text-sm mt-4">
+            {loading ? (
+              <>
+                <span aria-hidden="true" className="inline-block">
+                  …
+                </span>
+                Loading...
+              </>
+            ) : condition ? (
+              <>
+                <span aria-hidden="true" className="inline-block mr-2">
+                  {condition.icon}
+                </span>
+
+                {condition.label}
+              </>
+            ) : (
+              <>
+                <span aria-hidden="true" className="inline-block">
+                  {ICONS.unavailable}
+                </span>
+                Weather unavailable
+              </>
+            )}
+          </p>
         </div>
+
+        <div className="border-b border-dashed border-stone my-4" />
 
         {/* ================================================== */}
         {/* METRICS */}
         {/* ================================================== */}
 
-        <div className="mt-4 flex flex-col gap-2">
+        <div className="flex flex-col gap-2 ">
           {/* UV */}
-          <p className="flex items-end gap-2">
-            <span className="text-xs font-extralight">UV Index</span>
+          <p className="flex items-center justify-between gap-2">
+            <span className="text-xs">UV Index:</span>
+            <span>
+              <span>{current ? current.uv_index : "--"}</span>
 
-            <span>{current ? current.uv_index : "--"}</span>
-
-            {weather?.daily.uv_index_max?.[0] !== undefined && (
-              <span className="text-sm opacity-75">
-                /{weather.daily.uv_index_max[0]}
-              </span>
-            )}
+              {weather?.daily.uv_index_max?.[0] !== undefined && (
+                <span className="text-xs opacity-75">
+                  / {weather.daily.uv_index_max[0]}
+                </span>
+              )}
+            </span>
           </p>
 
           {/* Air quality */}
-          <p className="flex items-end gap-2">
-            <span className="text-xs font-extralight">Air Quality</span>
+          <p className="flex items-center justify-between gap-2">
+            <span className="text-xs">Air Quality:</span>
 
             <span>{weather ? weather.airQuality : "--"}</span>
           </p>
 
           {/* Moon */}
-          <p className="flex items-center gap-2 text-sm">
+          <p className="flex items-center justify-between gap-2 text-xs">
             <span>Moon: {moonPhase.name}</span>
 
-            <span aria-hidden="true" className="text-base">
+            <span aria-hidden="true" className="text-xl">
               {moonPhase.icon}
             </span>
           </p>
@@ -680,19 +676,19 @@ export default function WeatherForecast() {
       {/* UPCOMING WEATHER */}
       {/* ==================================================== */}
 
-      <ul className="flex w-full max-w-[400px] flex-1 list-none flex-col p-0 text-sm">
-        {weather?.forecast.map((day) => (
+      <ul className="flex w-full flex-1 list-none flex-col p-0 text-xs border-l border-stone border-dashed py-4 pl-8 justify-center">
+        {weather?.forecast.map((day, index) => (
           <li
             key={day.date}
-            className="flex justify-between gap-2 border-b border-dashed border-[var(--border)] py-1.5 pl-0"
+            className={`${index === weather?.forecast.length - 1 ? "border-b" : ""} line-height-1 p-2 block flex justify-between gap-2 border-t border-dashed border-stone mb-0`}
           >
             {/* Day */}
-            <p className="flex flex-1 basis-[150px] gap-1 text-sm">
+            <p className="flex flex-1 basis-[64px] gap-1 text-xs line-height-1">
               {day.dayName}
             </p>
 
             {/* High / Low */}
-            <p className="flex flex-1 basis-[150px] gap-3 text-sm">
+            <p className="flex flex-1 basis-[98px] gap-3 text-xs line-height-1">
               <span className="flex gap-1">
                 <span aria-hidden="true">{ICONS.high}</span>
                 {day.high}°C
@@ -705,7 +701,7 @@ export default function WeatherForecast() {
             </p>
 
             {/* Condition */}
-            <p className="flex flex-1 basis-[150px] gap-1 text-sm">
+            <p className="flex flex-1 shrink-0 basis-[98px] gap-1 text-xs">
               <span aria-hidden="true">{day.condition.icon}</span>
 
               {day.condition.label}
@@ -721,22 +717,6 @@ export default function WeatherForecast() {
       <div className="sr-only" aria-live="polite">
         {refreshing ? "Updating weather" : error ? error : ""}
       </div>
-
-      {/* ==================================================== */}
-      {/* ATTRIBUTION */}
-      {/* ==================================================== */}
-
-      <p className="text-xs opacity-50">
-        Weather data by{" "}
-        <a
-          href="https://open-meteo.com/"
-          target="_blank"
-          rel="noreferrer"
-          className="underline underline-offset-2"
-        >
-          Open-Meteo
-        </a>
-      </p>
     </div>
   );
 }

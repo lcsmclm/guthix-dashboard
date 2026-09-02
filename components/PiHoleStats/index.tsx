@@ -67,29 +67,29 @@ export default function PiHoleStats() {
   }
 
   return (
-    <div className="p-5 font-sans">
-      <h2 className="text-2xl font-bold mb-4">Pi-hole v6 Status</h2>
+    <div className="font-sans w-auto">
+      <h2 className="text-md text-secondary">Pi-Hole V6</h2>
 
-      <div className="flex gap-5">
-        <div className="border border-gray-300 p-4 rounded-lg">
+      <div className="flex mt-1 gap-4">
+        {/* <div className="border border-gray-300 p-4 rounded-lg">
           <h3 className="text-lg font-medium text-gray-700">Total Queries</h3>
 
           <p className="text-2xl font-bold">{stats.queries?.total ?? 0}</p>
+        </div> */}
+
+        <div className="text-xs">
+          <h3 className="text-xs font-medium">Queries Blocked</h3>
+
+          <p className="text-xs font-bold">{stats.queries?.blocked ?? 0}</p>
         </div>
 
-        <div className="border border-gray-300 p-4 rounded-lg text-red-500">
-          <h3 className="text-lg font-medium">Queries Blocked</h3>
-
-          <p className="text-2xl font-bold">{stats.queries?.blocked ?? 0}</p>
-        </div>
-
-        <div className="border border-gray-300 p-4 rounded-lg text-green-500">
+        {/* <div className="border border-gray-300 p-4 rounded-lg text-green-500">
           <h3 className="text-lg font-medium">Percent Blocked</h3>
 
           <p className="text-2xl font-bold">
             {stats.queries?.percent_blocked?.toFixed(1) ?? 0}%
           </p>
-        </div>
+        </div> */}
       </div>
     </div>
   );

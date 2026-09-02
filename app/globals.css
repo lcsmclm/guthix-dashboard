@@ -1,19 +1,35 @@
 @import "tailwindcss";
 
 :root {
+  --guthix-background: #101c1f;
+  --guthix-primary: #59d97b;
   --background: #101c1f;
   --foreground: #59d97b;
   --primary: #59d97b;
   --accent: #a9f6ff;
   --border: #59d97b;
+
+  --fc-border-color: #39524b;
+  --fc-page-bg-color: #59d97b;
+  --fc-button-bg-color: #101c1f;
+  --fc-button-active-bg-color: #18282c;
+  --fc-today-bg-color: #18282c;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: #101c1f;
+  --color-foreground: #59d97b;
   --font-mono: var(--font-jetbrains-mono);
-  --color-primary: var(--primary);
-  --color-secondary: var(--accent);
+  --color-primary: var(--guthix-primary);
+  --color-secondary: #a9f6ff;
+  --color-stone: #39524b;
+  --color-charcoal: #18282c;
+  --text-2xs: 9px;
+  --text-xs: 10px;
+  --text-md: 14px;
+  --text-sm: 12px;
+  --text-lg: 16px;
+  --text-xl: 18px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,8 +40,32 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  /* font-family: "JetBrains Mono", "Papyrus"; */
-  border: 1px solid var(--color-primary);
+  background: var(--guthix-background);
+  color: var(--guthix-primary);
+}
+
+/* Styling I'm too lazy too override in the plugin */
+.fc-col-header-cell-cushion {
+  color: var(--guthix-background);
+  font-size: 12px;
+}
+
+.fc .fc-toolbar-title,
+.fc table,
+.fc .fc-button,
+.fc .fc-button .fc-icon {
+  font-size: 10px;
+}
+.fc-icon {
+  height: 0.85em;
+}
+.fc .fc-button {
+  padding: 0.25rem 1rem;
+  border-radius: 0;
+  border-style: dashed;
+  line-height: 1;
+}
+
+.fc .fc-toolbar.fc-header-toolbar {
+  margin-bottom: 0.5rem;
 }
