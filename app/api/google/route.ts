@@ -58,7 +58,7 @@ export async function GET(request: NextRequest) {
 
       await saveRefreshToken(tokens.refresh_token);
 
-      return NextResponse.redirect(new URL("/Calendar", request.url));
+      return NextResponse.redirect(new URL("/saradomin", request.url));
     } catch (error) {
       console.error("Google OAuth error:", error);
 
