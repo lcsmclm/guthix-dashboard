@@ -193,12 +193,12 @@ export default function TTCWatch(): React.JSX.Element {
 
   return (
     <div className="transit-schedule">
-      <div className="flex gap-4">
+      <div className="grid-cols-2 grid gap-4 ">
         {sections.map((section, index) => (
           <Fragment key={`${section.title}-${index}`}>
-            {index === 2 && (
-              <span className="block border-r border-dashed border-stone" />
-            )}
+            {/* {index === 2 && (
+              <span className="block border-r  flex-basis-half border-dashed border-stone" />
+            )} */}
 
             <ScheduleSection {...section} />
           </Fragment>

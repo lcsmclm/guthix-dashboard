@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-const PIHOLE_URL = process.env.PIHOLE_IP;
-const APP_PASSWORD = process.env.PIHOLE_APP_PASS;
+const PIHOLE_URL = process.env.NEXT_PUBLIC_PIHOLE_IP;
+const APP_PASSWORD = process.env.NEXT_PUBLIC_PIHOLE_APP_PASS;
 
 // Cache the SID in the Next.js server process
 let piHoleSid: string | null = null;
