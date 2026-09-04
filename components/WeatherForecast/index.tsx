@@ -606,7 +606,7 @@ export default function WeatherForecast() {
             )}
           </ul>
           {/* Condition */}
-          <p className="flex items-center gap-1 text-sm mt-4">
+          <p className="flex items-center gap-1 text-md font-bold mt-4">
             {loading ? (
               <>
                 <span aria-hidden="true" className="inline-block">
@@ -633,14 +633,13 @@ export default function WeatherForecast() {
           </p>
         </div>
 
-        <div className="border-b border-dashed border-stone my-4" />
-
         {/* ================================================== */}
         {/* METRICS */}
         {/* ================================================== */}
 
-        <div className="flex flex-col gap-2 ">
+        <div className="mt-6 flex flex-col gap-0">
           {/* UV */}
+          <hr className="border-b border-0 border-dashed border-stone" />
           <p className="flex items-center justify-between gap-2">
             <span className="text-xs">UV Index:</span>
             <span>
@@ -653,14 +652,14 @@ export default function WeatherForecast() {
               )}
             </span>
           </p>
-
+          <hr className="border-b border-0 border-dashed border-stone" />
           {/* Air quality */}
           <p className="flex items-center justify-between gap-2">
             <span className="text-xs">Air Quality:</span>
 
             <span>{weather ? weather.airQuality : "--"}</span>
           </p>
-
+          <hr className="border-b border-0 border-dashed border-stone" />
           {/* Moon */}
           <p className="flex items-center justify-between gap-2 text-xs">
             <span>Moon: {moonPhase.name}</span>
@@ -669,6 +668,7 @@ export default function WeatherForecast() {
               {moonPhase.icon}
             </span>
           </p>
+          <hr className="border-b border-0 border-dashed border-stone" />
         </div>
       </div>
 

@@ -111,12 +111,12 @@ export default function GoogleCalendar() {
           />
         </div>
 
-        <div className="border-dashed border p-2 block w-sm">
+        <div className="border-dashed border p-2 block w-sm max-w-[380px]">
           <h2 className="text-md text-secondary mb-4 p-2 pb-0">
             Upcoming ({events.length})
           </h2>
 
-          <div className="flex flex-col h-full max-h-[444px] overflow-y-auto">
+          <div className="flex flex-col h-full max-h-[400px] overflow-y-auto">
             {events.map((event, index) => {
               const start = event.start?.dateTime || event.start?.date;
 
@@ -186,7 +186,7 @@ export default function GoogleCalendar() {
             </a>
           )}
         </div>
-        <div className="flex-shrink-1 w-full text-right">
+        <div className="flex-shrink-1 w-full px-2 text-right">
           <h2
             className="text-xs cursor-pointer opacity-50"
             onClick={() => setShowCalendars(!showCalendars)}
