@@ -1,0 +1,15 @@
+services:
+  guthix-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: guthix-dashboard
+
+    restart: unless-stopped
+
+    ports:
+      - "2200:3000"
+
+    env_file:
+      - .env
